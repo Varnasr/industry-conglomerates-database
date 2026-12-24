@@ -87,7 +87,7 @@ def project_item(r):
         "state": r["State"], "year": int(r["Year"]), "status": r["Status"],
         "support_type": r["GOI_Support_Type"], "support_note": r["Support_Note"],
         "details": r["Details"], "sources": r["Source_URLs"],
-        "verification": r["Verification_Status"],
+        "verification": r["Verification_Status"], "checked": r["Last_Updated"],
     }
 
 

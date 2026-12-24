@@ -431,8 +431,9 @@ FINDINGS = [
              f"The Adani family took control of Ambuja Cements and, through it, ACC from Holcim in September 2022. The group then bought Sanghi Industries (December 2023), Penna Cement (August 2024) and Orient Cement (April 2025). Consolidated capacity went from {cem['2023']:g} million tonnes a year in March 2023 to {last(cem)[1]:g} in March 2026.",
              f"UltraTech, the largest, had {last(ut)[1]:g}. Against the Economic Survey's figure of about {india_cem_last:g} million tonnes for all of India, the two together hold roughly {pct(100 * (last(ut)[1] + last(cem)[1]) / india_cem_last, 0)} of capacity and Adani about {pct(100 * last(cem)[1] / india_cem_last, 0)}. Those two shares are indicative only, because the national figure has no stated date and UltraTech's includes plants abroad.",
              "Cement is sold regionally, so national capacity shares say little about market power in any one region. The Competition Commission's orders on each acquisition would give regional shares; they could not be retrieved for this paper.",
+             "In December 2026 the National Company Law Tribunal is reported to have approved the merger of ACC and Orient Cement into Ambuja. Both were already counted in full, so the merger does not change the capacity shown here.",
          ],
-         method="Consolidated capacity at 31 March from Ambuja Cements' and UltraTech's annual reports. Consolidation counts each subsidiary in full whatever the stake (Ambuja held 50.05% of ACC at acquisition, and about 73% of Orient by March 2026), so ownership-weighted capacity would be lower. Targets of 119 and 140 million tonnes in company material are plans and are not used."),
+         method="Consolidated capacity at 31 March from Ambuja Cements' and UltraTech's annual reports. Consolidation counts each subsidiary in full whatever the stake (Ambuja held 50.05% of ACC at acquisition, and about 73% of Orient by March 2026), so ownership-weighted capacity would be lower. Targets of 119 and 140 million tonnes in company material are plans and are not used. The merger approvals are from LiveLawBiz; the orders were not retrieved."),
     dict(slug="city-gas", chart=None, eyebrow="City gas",
          title=f"Adani Total Gas supplies {pct(last(gas_png)[1], 0)} of India's piped household gas connections and runs {pct(last(gas_cng)[1], 0)} of its CNG stations",
          body=[
@@ -488,8 +489,8 @@ FINDINGS += [
          html=PP.events_table([r for r in PP.CPL if r["sector"] == "land" and ("Dharavi" in r["event"] or "Seclink" in r["event"] or "CoS" in r["event"] or "GR " in r["event"])], "Dharavi: the record"),
          title=f"Dharavi went to Adani at Rs {PP.inr(PP.dh_new)} crore after a first tender with a higher Rs {PP.inr(PP.dh_old[0])} crore bid was cancelled",
          body=[f"In the first Dharavi tender, opened in January 2019, Seclink bid Rs {PP.inr(PP.dh_old[0])} crore and Adani Rs {PP.inr(PP.dh_old[1])} crore. Maharashtra cancelled it in 2020, on the ground that railway land had not been part of the bid. In the fresh tender of 2022, {E(PP.dh_bidders)}, and Adani was selected at Rs {PP.inr(PP.dh_new)} crore.",
-               "The Bombay High Court dismissed Seclink's challenge in December 2024. It recorded Adani's argument that the two price bids measured different things, because the bid is the money a bidder commits to the project company."],
-         method="All facts from the Bombay High Court's judgment in Writ Petition 4823 of 2022 (20 December 2024). The Supreme Court's notice on Seclink's appeal is reported in the press only."),
+               "The Bombay High Court dismissed Seclink's challenge in December 2024. It recorded Adani's argument that the two price bids measured different things, because the bid is the money a bidder commits to the project company. The Supreme Court is reported to have dismissed Seclink's appeal on 4 December 2026."],
+         method="All facts from the Bombay High Court's judgment in Writ Petition 4823 of 2022 (20 December 2024). The Supreme Court's notice on Seclink's appeal and its judgment of 4 December 2026 are taken from press reports."),
     dict(part=2, slug="transmission-bids", anchor="p2-transmission", eyebrow="Transmission", chart=None,
          html=PP.events_table([r for r in PP.CPL if r["sector"] == "transmission"], "Transmission awards on the record"),
          title="Where transmission auctions were open, Adani won by fractions of a percent",
@@ -505,9 +506,9 @@ FINDINGS += [
     dict(part=2, slug="kg-d6", anchor="p2-kgd6", eyebrow="Oil and gas", chart=None,
          html=PP.events_table([r for r in PP.REL if r["sector"].startswith("Oil")], "KG-D6: the record"),
          title=f"The auditor could not validate Reliance's KG-D6 costs, and later put excess cost recovery at US$ {PP.kg_excess:,.0f} million",
-         body=[f"The Comptroller and Auditor General's 2011 audit found that the whole KG-D6 block had been treated as a discovery area, so none was relinquished; that estimated development spending rose from US$ {PP.kg_capex[0]:g} billion to US$ {PP.kg_capex[1] + PP.kg_capex[2]:g} billion; and that {E(PP.kg_single)} high-value contracts went on single financial bids. The 2016 follow-up put excess cost recovery at US$ {PP.kg_excess:,.2f} million.",
-               f"The auditor did not find that costs were inflated; it said it could not validate them. Separately, the arbitral award rejecting the government's gas-migration claim was set aside by the Delhi High Court in February 2025, and the petroleum ministry has demanded US$ {PP.kg_demand:g} billion."],
-         method="From CAG Reports No. 19 of 2011-12, No. 24 of 2014 and No. 11 of 2016, and Reliance's stock exchange filings of February and March 2025 on the court outcome and the demand. The Justice A.P. Shah committee report was not retrieved."),
+         body=[f"The Comptroller and Auditor General's 2011 audit found that the whole KG-D6 block had been treated as a discovery area, so none was relinquished; that estimated development spending rose from US$ {PP.kg_capex[0]:g} billion to US$ {PP.kg_capex[1] + PP.kg_capex[2]:g} billion; and that {E(PP.kg_single)} went on single financial bids. The 2016 follow-up put excess cost recovery at US$ {PP.kg_excess:,.2f} million.",
+               f"The auditor did not find that costs were inflated; it said it could not validate them. Separately, the arbitral award rejecting the government's gas-migration claim was set aside by the Delhi High Court in February 2025, and the petroleum ministry has demanded US$ {PP.kg_demand:g} billion. In December 2026 Reliance settled that claim for Rs {PP.inr(PP.kg_settled)} crore for its two-thirds share, without admitting liability."],
+         method="From CAG Reports No. 19 of 2011-12, No. 24 of 2014 and No. 11 of 2016, and Reliance's stock exchange filings of February and March 2025 on the court outcome and the demand, and its media release of 11 December 2026 on the settlement. The Justice A.P. Shah committee report was not retrieved."),
     dict(part=3, slug="leverage", anchor="p3-leverage", eyebrow="Debt", chart="leverage",
          title=f"Adani Green's net debt is {lev_last['Adani Green']:.1f} times a year's earnings and Adani Enterprises' {lev_last['Adani Enterprises']:.1f}; Adani Power and Adani Ports are under two",
          body=[f"Net debt as a multiple of a year's operating earnings differs widely across the Adani companies. In 2025-26 it was {lev_last['Adani Green']:.2f} at Adani Green, {lev_last['Adani Enterprises']:.2f} at Adani Enterprises, {lev_last['Adani Energy Solutions']:.2f} at Adani Energy Solutions, {lev_last['Adani Power']:.2f} at Adani Power and {lev_last['Adani Ports']:.2f} at Adani Ports. Reliance Industries was at {lev_last['Reliance Industries']:.2f}.",
@@ -528,8 +529,8 @@ FINDINGS += [
          html=PP.events_table([r for r in PP.LEG if r["forum"].startswith("US")], "United States: the record", text_key="event", extra="holding_or_outcome"),
          title="The US fraud charges against the Adanis were dismissed without a finding on the merits, and the SEC case ended in a settlement without admission",
          body=["The indictment unsealed in November 2024 charged Gautam Adani, Sagar Adani and Vneet Jaain with securities and wire fraud, and five others with bribery conspiracy. On 10 August 2026 the court dismissed the charges against the three, on the prosecutors' motion, with prejudice, stating that this expressed no opinion about the merits.",
-               "The same day it entered a consent judgment in the SEC's civil case, under which Gautam Adani pays US$ 6 million and Sagar Adani US$ 12 million, without admitting or denying the allegations. The bribery charges against the five others remain before the court."],
-         method="From the docket of United States v. Adani, 1:24-cr-00433 (E.D.N.Y.), entries 1, 23, 49 and 57, and SEC v. Adani, 1:24-cv-08080, entry 43. The Second Circuit's reported refusal to expedite the prosecutors' petition is from a secondary source."),
+               "The same day it entered a consent judgment in the SEC's civil case, under which Gautam Adani pays US$ 6 million and Sagar Adani US$ 12 million, without admitting or denying the allegations. The bribery charges against the five others remain, and the prosecutors' request that the appeals court order their dismissal was still pending in late December 2026."],
+         method="From the docket of United States v. Adani, 1:24-cr-00433 (E.D.N.Y.), entries 1, 23, 49 and 57, and SEC v. Adani, 1:24-cv-08080, entry 43. The state of the petition in the Second Circuit, No. 26-2730, is from the NACDL case page; the reported refusal to expedite it is from a secondary source."),
 ]
 
 # ---------------------------------------------------------------- pages
@@ -770,7 +771,7 @@ def paper_page():
 
 
 def last_updated():
-    return "29 October 2026"
+    return "24 December 2026"
 
 
 SHEETS = [
@@ -783,7 +784,7 @@ SHEETS = [
     ("coal_power_land", "Part 2: coal, power and land", "Coal clearances and auctions, Godda, the solar award, Dharavi, transmission bids and Mundra, as dated events."),
     ("reliance_state", "Part 2: Reliance and the state", "KG-D6 audits and disputes, Jio's licence, retail and media approvals, and electoral bond purchases."),
     ("finance", "Part 3: debt and financing", "Borrowings, cash, net debt and earnings by company, lender mix, pledged shares, ratings and the 2023 episode."),
-    ("legal", "Part 3: the legal record", "Dated court and regulatory steps from January 2023 to October 2026, each marked primary or secondary."),
+    ("legal", "Part 3: the legal record", "Dated court and regulatory steps from January 2023 to December 2026, each marked primary or secondary."),
 ]
 
 
