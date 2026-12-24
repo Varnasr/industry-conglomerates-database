@@ -214,6 +214,31 @@ def _map_pages_match_csv():
 check("every page matches adani_database.csv", _map_pages_match_csv)
 
 
+def _workbook_matches_csv():
+    """The spreadsheet on the download list is a copy of the CSV. Nothing
+    compared the two until December 2026, so a corrected row could have stayed
+    wrong in the file people open first."""
+    import subprocess
+    out = subprocess.run([sys.executable, str(ROOT / "scripts" / "build_xlsx.py"), "--check"],
+                         capture_output=True, text=True)
+    assert out.returncode == 0, out.stdout.strip() or out.stderr.strip()
+    return out.stdout.strip().removeprefix("PASS - ")
+check("the workbook matches adani_database.csv", _workbook_matches_csv)
+
+
+def _cdn_files_carry_a_hash():
+    """A script or stylesheet from jsDelivr runs with the page's full rights.
+    With an integrity hash a changed file is refused; without one it runs."""
+    bare = []
+    for page in PAGES:
+        for tag in re.findall(r"<(?:script|link)[^>]+cdn\.jsdelivr\.net[^>]*>", page.read_text(encoding="utf-8")):
+            if "integrity=" not in tag or "crossorigin" not in tag:
+                bare.append(f"{page.name}: {tag[:90]}")
+    assert not bare, "loaded from jsDelivr with no integrity hash: " + "; ".join(bare)
+    return "every jsDelivr file is pinned by hash"
+check("CDN files carry an integrity hash", _cdn_files_carry_a_hash)
+
+
 def _paper_matches_data():
     """The paper and its finding pages print numbers computed from data/paper.
     A corrected row that does not reach them leaves the paper saying what the
@@ -224,6 +249,23 @@ def _paper_matches_data():
     assert out.returncode == 0, out.stdout.strip() or out.stderr.strip()
     return out.stdout.strip().removeprefix("PASS - ")
 check("the paper matches data/paper", _paper_matches_data)
+
+
+def _no_clause_is_a_bare_number():
+    """A value taken from a table without its unit leaves a clause that is only
+    a number. The paper said "further concessions; 3. Adani was selected" for
+    two months, and the staleness check passed, because the page matched the
+    data it was built from."""
+    bare = re.compile(r"(?:(?<!\d)[;,]| that| was) (?!(?:19|20)\d\d\b)\d[\d,]*(?:[.;] ?(?=[A-Z<]|$)|[;,] (?:and )?(?=[A-Z]))")
+    bad = []
+    for page in sorted((ROOT / "paper").rglob("*.html")) + sorted((ROOT / "findings").rglob("*.html")):
+        for para in re.findall(r"<(?:p|li)[ >].*?</(?:p|li)>", page.read_text(encoding="utf-8"), re.S):
+            text = re.sub(r"<[^>]+>", "", para)
+            for m in bare.finditer(text):
+                bad.append(f"{page.relative_to(ROOT)}: ...{text[max(0, m.start() - 40):m.end() + 20]}...")
+    assert not bad, f"{len(bad)} clauses are only a number:\n        " + "\n        ".join(bad[:5])
+    return "paper and finding pages"
+check("no sentence in the paper has a clause that is only a number", _no_clause_is_a_bare_number)
 
 
 def _paper_rows_name_a_source():

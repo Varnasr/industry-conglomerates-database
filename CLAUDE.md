@@ -11,6 +11,7 @@ All three pages share `assets/site.css`, with light and dark tokens; the map swi
 ```bash
 python3 scripts/check.py        # static checks, run by CI
 python3 scripts/build_pages.py  # write the CSV into every page
+python3 scripts/build_xlsx.py   # write adani_database_sourced.xlsx from the CSV
 python3 scripts/build_paper.py  # write paper/, findings/ and data/paper/ pages from data/paper/*.csv
 python3 -m http.server 8000     # then open http://localhost:8000
 ```
@@ -74,10 +75,8 @@ if the two drift apart again.
 
 - **A CSP that is too tight fails silently.** The script does not load, the
   chart does not draw, and only the browser console says why. If you add a CDN,
-  add it to **both** policies, and remember that `<iconify-icon>` fetches its
-  icon data at runtime from `api.iconify.design`, with `api.simplesvg.com` and
-  `api.unisvg.com` as fallbacks, so those belong in `connect-src` rather than
-  `script-src`.
+  add it to **both** policies. The three Iconify origins were removed from both on
+  24 December 2026, because no page uses `<iconify-icon>`.
 - **Inline event handlers work here only because `script-src` carries
   `'unsafe-inline'`.** Tighten that to a nonce or a hash and every one of them
   stops firing with nothing on the page to show it. A check pairs the two.
@@ -93,15 +92,14 @@ if the two drift apart again.
 `const projectsData = [...]`, both written by `scripts/build_pages.py`.
 Edit the CSV, then run the script; `scripts/check.py` fails if a page is
 stale. Before October 2026 the copies were edited by hand.
-`adani_database_sourced.xlsx` is the same table for download; regenerate it
-from the CSV when the CSV changes.
+`adani_database_sourced.xlsx` is the same table for download, written by
+`scripts/build_xlsx.py`; `check.py` fails if the two differ.
 
 **Every row was checked against documents on 28 October 2026.**
 `Verification_Status` says how far: Verified, Verified with corrections, Partly
 verified, or Unverified, and every map pin shows it. The check removed 58 rows:
 33 city gas areas PNGRB lists under other companies, other assets the group
-does not own, and 18 duplicates. 82 rows remain Unverified because the
-session's web-search budget ran out; their notes say what to check.
+does not own, and 18 duplicates. 82 rows were left Unverified that day.
 
 `GOI_Support_Type` records only a documented government role. A row with
 nothing documented says "No documented government role", which the pages
@@ -114,6 +112,29 @@ The page derives its most recent year from the clock rather than pinning one, so
 it advances on its own. A check fails if a literal year is introduced, because
 that is how a live explorer becomes quietly stale a year later without anything
 erroring. The map timelines take their range from the data for the same reason.
+
+**The check of 24 December 2026** went back to the 82 Unverified rows and left
+40. It moved a row only when a document was opened, and its notes say which.
+Two rows were removed as duplicates (a second Carmichael mine and a second Astro
+Offshore purchase) and three were added (Karanja Terminal, Tuticorin Coal
+Terminal, Carabobo 1 Centro Norte), which makes 387. Two Unverified rows may
+describe assets that do not exist as named: Penna Gannavaram is on no company
+plant list, and no Godda coal block was found (Adani Enterprises lists Jitpur).
+Whether to remove them is the owner's decision.
+
+`projects.html` keeps its filters in the address (`group`, `sector`, `role`,
+`check`, `sort`, `q`) and downloads the rows on screen as a CSV.
+
+## A bare number printed as a sentence
+
+Until 24 December 2026 the paper published lines such as "The final award was
+8000." and "records that 3.", because a template put a row's value where a clause
+belonged. The page built and every check passed. Use `counts()` in
+`scripts/paper_parts.py` to turn a count into words with its noun. `check.py`
+fails on a paper sentence whose last clause is only a number.
+
+The jsDelivr files on the map carry an `integrity` hash, and `check.py` fails
+on one without it. Changing the Leaflet version means changing both hashes.
 
 ## The maps were blank in production, and the CSP check could not see it
 

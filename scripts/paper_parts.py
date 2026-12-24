@@ -50,6 +50,17 @@ def nums(r):
     return [float(x.replace(",", "")) for x in re.findall(r"-?\d[\d,]*\.?\d*", r["value"])]
 
 
+WORDS = ["none", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"]
+
+
+def counts(r):
+    """Every number in a row's value and unit, small whole ones as words. A
+    bare value dropped into a sentence printed "further concessions; 3." for
+    two months, so these sentences are built from the row and its unit."""
+    found = nums({"value": r["value"] + " " + r["unit"]})
+    return [WORDS[int(n)] if n == int(n) and 0 <= n < 10 else f"{n:,.10g}" for n in found]
+
+
 def inr(v):
     whole = f"{v:.0f}"
     if len(whole) <= 3:
@@ -94,10 +105,13 @@ def events_table(rows, caption, date_key="date", text_key="event", extra=None):
 
 dh_old = nums(ev(CPL, "Earlier Dharavi tender"))          # Seclink, Adani
 dh_new = nums(ev(CPL, "CoS selects Adani Properties"))[0]
-dh_bidders = ev(CPL, "Fresh Dharavi tender: bidders")["value"]
+_dh = counts(ev(CPL, "Fresh Dharavi tender: bidders"))
+dh_bidders = f"{_dh[0]} companies bid and {_dh[1]} of them qualified"
 
-seci_bids = ev(CPL, "Bids received under manufacturing-linked tender")["value"]
-seci_final = ev(CPL, "Final awarded capacity")["value"]
+_sb = counts(ev(CPL, "Bids received under manufacturing-linked tender"))
+seci_bids = f"{_sb[0]} bids came in for Package A and {_sb[1]} for Package B"
+_sf = nums({"value": " ".join(ev(CPL, "Final awarded capacity")[k] for k in ("value", "unit"))})
+seci_final = f"{_sf[0]:,.0f} MW to Adani Green and {_sf[1]:,.0f} MW to Azure Power, at Rs {_sf[2]:g} a unit"
 seci_cut = nums(ev(CPL, "Voluntary tariff cut for Packages II-IV"))[0]
 
 coal_auction = [r for r in CPL if r["sector"] == "coal" and "MDO" not in r["event"]
@@ -109,7 +123,8 @@ fac = ev(CPL, "Forest Advisory Committee rejects")
 fac_ha = nums(fac)[0]
 
 kh = nums(ev(CPL, "Khavda 3 GW Phase-I: Adani L-1"))[0]
-kh_resp = ev(CPL, "Khavda 3 GW Phase-I TBCB: responses")["value"]
+_kr = counts(ev(CPL, "Khavda 3 GW Phase-I TBCB: responses"))
+kh_resp = f"{_kr[0]} companies responded, {_kr[1]} qualified and {_kr[2]} took part in the final auction"
 kr = nums(ev(CPL, "Karur/Tiruppur"))[0]
 
 mund_mangrove = nums(ev(CPL, "Committee finds mangrove loss"))[0]
@@ -117,8 +132,10 @@ mund_mangrove = nums(ev(CPL, "Committee finds mangrove loss"))[0]
 kg_spent, kg_recovered = nums(ev(REL, "Block expenditure and cost recovery"))[:2]
 kg_excess = nums(ev(REL, "excess cost recovery"))[0]
 kg_capex = nums(ev(REL, "D1-D3 development plan capex"))
-kg_single = ev(REL, "single financial bids")["value"]
+_ks = counts(ev(REL, "single financial bids"))
+kg_single = f"{_ks[0]} high-value contracts, {_ks[1]} of them to the Aker group,"
 kg_demand = nums(ev(REL, "MoPNG demand"))[0]
+kg_settled = nums(ev(REL, "gas-migration appeal on a settlement"))[0]
 jio_fee = nums(ev(REL, "Migration of ISP-BWA licensee"))[0]
 jio_adv = nums(ev(REL, "CAG finding on migration fee"))[0]
 jio_bwa = nums(ev(REL, "BWA auction: Infotel"))[0]
@@ -187,7 +204,7 @@ def part2_body(CH, Chart):
 <div class="eyebrow">Working paper · Part 2 of 3</div>
 <h1>How the Adani and Reliance assets were obtained</h1>
 <p class="lede">Part 1 measured how large the two groups' positions are. Part 2 asks how they were obtained, whether by auction, by concession, by acquisition, or by a regulatory decision, and what auditors, regulators and courts recorded about each.</p>
-<p class="byline">ImpactMojo · Draft of 29 October 2026 · <a href="../">Part 1</a> · <a href="../part-3/">Part 3</a> · <a href="../../data/paper/">Data and sources</a></p>
+<p class="byline">ImpactMojo · Draft of 24 December 2026 · <a href="../">Part 1</a> · <a href="../part-3/">Part 3</a> · <a href="../../data/paper/">Data and sources</a></p>
 </section>
 <nav class="toc" aria-label="Contents"><div class="eyebrow">Contents</div><ol>
 <li><a href="#p2-method">What a document can show</a></li>
@@ -228,7 +245,7 @@ def part2_body(CH, Chart):
 <p>Adani Power's 1,600 MW plant at Godda in Jharkhand sells all its output to Bangladesh. The commerce ministry notified a power special economic zone of 222.668 hectares for it in September 2019, which carries the tax treatment of an export unit. In August 2024 the Ministry of Power amended its cross-border electricity guidelines so that a plant built only to export can be connected to India's grid if its foreign buyer stops scheduling power or defaults. Godda is the only such plant the paper found. The earlier steps (the SEZ board's rejection in 2018 and approval in 2019, the Jharkhand agreement) rest on press reports, and are shown as such.</p>
 {events_table([r for r in CPL if r["sector"] == "power"], "Godda: the record")}</section>''')
     s.append(f'''<section id="p2-dharavi" class="paper-sec"><h2>6. Dharavi</h2>
-<p>The Bombay High Court's judgment of 20 December 2024 sets out how the Dharavi redevelopment was awarded. In the first tender, opened in January 2019, Seclink bid Rs {inr(dh_old[0])} crore and Adani Rs {inr(dh_old[1])} crore. The state cancelled that tender in 2020, on the ground that railway land had not been part of the bid documents. The fresh tender of 2022 added the railway land and further concessions; {E(dh_bidders)}. Adani was selected at Rs {inr(dh_new)} crore. The court dismissed Seclink's challenge, and recorded Adani's argument that the two price bids measured different things. A further challenge is reported to be before the Supreme Court.</p>
+<p>The Bombay High Court's judgment of 20 December 2024 sets out how the Dharavi redevelopment was awarded. In the first tender, opened in January 2019, Seclink bid Rs {inr(dh_old[0])} crore and Adani Rs {inr(dh_old[1])} crore. The state cancelled that tender in 2020, on the ground that railway land had not been part of the bid documents. The fresh tender of 2022 added the railway land and further concessions; {E(dh_bidders)}. Adani was selected at Rs {inr(dh_new)} crore. The court dismissed Seclink's challenge, and recorded Adani's argument that the two price bids measured different things. The Supreme Court is reported to have dismissed Seclink's appeal on 4 December 2026 and upheld the award.</p>
 {events_table([r for r in CPL if r["sector"] == "land" and "Dharavi" in r["event"] or (r["sector"] == "land" and "Seclink" in r["event"])], "Dharavi: the record")}</section>''')
     s.append(f'''<section id="p2-transmission" class="paper-sec"><h2>7. Transmission, where the bidding was close</h2>
 <p>Not every award was thin. The two transmission auctions examined in full were contested to the last rupee. For the first phase of the Khavda lines, {E(kh_resp)}, and Adani won at Rs {kh:,.2f} million a year against Power Grid's Rs 1,002.84 million. At Karur, Adani won at Rs {kr:,.2f} million against Sterlite's Rs 184.01 million. Adani's 2018 purchase of Mumbai's electricity business was from Reliance Infrastructure, Anil Ambani's company, and was approved by the Maharashtra regulator.</p>
@@ -237,8 +254,8 @@ def part2_body(CH, Chart):
 <p>A committee constituted by the environment ministry in 2012 reported in April 2013 that {mund_mangrove:.0f} hectares of mangrove had been lost at Bocha Island near the Mundra port, and recommended a restoration fund of Rs 200 crore or 1% of project cost. It also recorded that grazing land at Zarpara village had been taken back by the state for the SEZ in 2007. No audit by the Comptroller and Auditor General finding land allotted to Adani at concessional rates was found. One reported audit figure on forest land valuation could not be confirmed from the report itself and is not used.</p>
 {events_table([r for r in CPL if r["sector"] == "land" and "Dharavi" not in r["event"] and "Seclink" not in r["event"]], "Mundra and other land: the record")}</section>''')
     s.append(f'''<section id="p2-kgd6" class="paper-sec"><h2>9. The KG-D6 gas field</h2>
-<p>Reliance won the KG-D6 block in 2000. Three audits by the Comptroller and Auditor General followed. The 2011 audit found that the whole 7,645 square kilometre block had been treated as a discovery area, so none of it was given back as the contract required; that the development plan's cost estimate rose from US$ {kg_capex[0]:g} billion to US$ {kg_capex[1]:g} billion plus {kg_capex[2]:g} billion; that {E(kg_single)} high-value contracts were awarded on single financial bids; and that the profit-sharing formula gave the contractor a reason to spend early. The 2014 audit found US$ {kg_spent:,.0f} million spent and US$ {kg_recovered:,.0f} million recovered as cost by March 2013. The 2016 follow-up put excess cost recovery at US$ {kg_excess:,.2f} million.</p>
-<p>The auditor did not find that costs were inflated. It said it could not yet validate them. The separate dispute over gas that migrated from ONGC's blocks went to arbitration, where Reliance won in 2018; the Delhi High Court upheld that award in 2023 and a Division Bench set it aside in February 2025, after which the petroleum ministry demanded US$ {kg_demand:g} billion. The appeal is in the Supreme Court.</p>
+<p>Reliance won the KG-D6 block in 2000. Three audits by the Comptroller and Auditor General followed. The 2011 audit found that the whole 7,645 square kilometre block had been treated as a discovery area, so none of it was given back as the contract required; that the development plan's cost estimate rose from US$ {kg_capex[0]:g} billion to US$ {kg_capex[1]:g} billion plus {kg_capex[2]:g} billion; that {E(kg_single)} were awarded on single financial bids; and that the profit-sharing formula gave the contractor a reason to spend early. The 2014 audit found US$ {kg_spent:,.0f} million spent and US$ {kg_recovered:,.0f} million recovered as cost by March 2013. The 2016 follow-up put excess cost recovery at US$ {kg_excess:,.2f} million.</p>
+<p>The auditor did not find that costs were inflated. It said it could not yet validate them. The separate dispute over gas that migrated from ONGC's blocks went to arbitration, where Reliance won in 2018; the Delhi High Court upheld that award in 2023 and a Division Bench set it aside in February 2025, after which the petroleum ministry demanded US$ {kg_demand:g} billion. Reliance appealed to the Supreme Court, which sent the case to mediation in October 2026 and disposed of it on 11 December 2026. Under the settlement Reliance pays Rs {inr(kg_settled)} crore for its two-thirds share and admits no liability. The settlement does not cover bp's one-third share.</p>
 {events_table([r for r in REL if r["sector"].startswith("Oil")], "KG-D6: the record")}</section>''')
     s.append(f'''<section id="p2-jio" class="paper-sec"><h2>10. Jio's licence</h2>
 <p>Jio began as Infotel, an internet licensee that won broadband spectrum in all 22 circles in the 2010 auction for Rs {inr(jio_bwa)} crore. In 2013 it moved to a unified licence that allowed voice calls, paying a migration fee of Rs {inr(jio_fee)} crore, the price set in 2001. The Comptroller and Auditor General's Report No. 20 of 2015 found that this gave the company an "undue advantage" of Rs {inr(jio_adv)} crore, because the fee took no account of the time value of money, and rejected the telecom department's reply. TRAI later cut the charge an operator pays another to complete its customers' calls, from 14 paise a minute to 6 in 2017 and to zero from 2021; the lower the charge, the less an operator whose customers make more calls than they receive pays out. The Competition Commission closed a predatory-pricing complaint against Jio in 2017; that order could not be retrieved, and its outcome is shown as reported.</p>
@@ -252,7 +269,7 @@ def part2_body(CH, Chart):
     s.append('''<section id="p2-reading" class="paper-sec"><h2>13. What the record adds up to</h2>
 <p>Read together, the documents show three patterns. First, several of the Adani group's largest positions came through processes with few bidders or a single one, among them two-bidder coal auctions and a single-bid allotment, a solar tender where one package drew no bids and only Adani took the transferred capacity, and a Dharavi re-tender with two qualified bidders after a higher first bid was cancelled. Second, at decisive points an official body's objection was overruled or not examined, as with the forest committee in 2011, and the bidding structure the regulator declined to review in 2022. Third, where bidding was open and contested, as in the transmission auctions, Adani won on price by fractions of a percent.</p>
 <p>For Reliance, the record is older and more about terms than about allocation. It covers the terms of a gas contract the auditor could not validate, and a licence migration the auditor priced at a Rs 3,367 crore advantage.</p>
-<p>None of this establishes that any decision was improper. The Bombay High Court upheld the Dharavi award and the electricity regulator adopted the solar tariffs. What the record does establish is that a few public decisions, taken by a small number of officials and committees, did much to shape who holds India's infrastructure, and that the documents behind several of them (the forest committee's reasons, the SEZ board's minutes, the Competition Commission's orders) are not easily available to the public that bears their consequences.</p></section>''')
+<p>None of this establishes that any decision was improper. The Bombay High Court and the Supreme Court upheld the Dharavi award and the electricity regulator adopted the solar tariffs. What the record does establish is that a few public decisions, taken by a small number of officials and committees, did much to shape who holds India's infrastructure, and that the documents behind several of them (the forest committee's reasons, the SEZ board's minutes, the Competition Commission's orders) are not easily available to the public that bears their consequences.</p></section>''')
     return "\n".join(s)
 
 
@@ -288,7 +305,7 @@ def part3_body(CH, Chart):
 <div class="eyebrow">Working paper · Part 3 of 3</div>
 <h1>How the positions are paid for, and what regulators and courts found</h1>
 <p class="lede">Part 3 looks at the money behind the assets. It asks how much each company owes against what it earns, who lends, how much of the founders' stock is pledged, what happened in the weeks after January 2023, and what Indian and American regulators and courts have decided.</p>
-<p class="byline">ImpactMojo · Draft of 29 October 2026 · <a href="../">Part 1</a> · <a href="../part-2/">Part 2</a> · <a href="../../data/paper/">Data and sources</a></p>
+<p class="byline">ImpactMojo · Draft of 24 December 2026 · <a href="../">Part 1</a> · <a href="../part-2/">Part 2</a> · <a href="../../data/paper/">Data and sources</a></p>
 </section>
 <nav class="toc" aria-label="Contents"><div class="eyebrow">Contents</div><ol>
 <li><a href="#p3-leverage">Debt against earnings</a></li>
@@ -332,16 +349,16 @@ def part3_body(CH, Chart):
 <li>SEBI, 18 September 2025. Two orders found allegations about the Milestone, Rehvar and Adicorp transactions "not established", because the dealings were with parties that were not related under the definition in force before 2021.</li>
 <li>SEBI, 28 September 2026. The order on the central question, whether offshore funds holding Adani shares were controlled by the founders' side, found the allegation "not established" for want of evidence that Vinod Adani directed their investments. The order adds that there was no allegation that he financed them, and that the result could have been different if there had been. Two individuals linked to the funds were fined Rs 20 lakh each for giving incorrect or incomplete information. The companies, Gautam Adani and 13 directors settled for Rs 1.48 crore without admitting anything.</li>
 <li>SEBI settlements, September 2026. Five companies settled charges over undisclosed related-party dealings in 2012-13 and audits signed by firms without valid peer-review certificates; two executives settled a separate charge. None admitted the charges.</li>
-<li>United States. The indictment unsealed in November 2024 charged Gautam Adani, Sagar Adani and Vneet Jaain with securities and wire fraud conspiracy and securities fraud, and five others connected with Azure Power and a Canadian pension fund with bribery conspiracy. On 10 August 2026, on the prosecutors' motion, the court dismissed the charges against the three Adani defendants with prejudice, stating that this expressed no opinion on the merits. The same day it entered a consent judgment in the SEC's civil case, under which Gautam Adani pays US$ 6 million and Sagar Adani US$ 12 million, without admitting or denying the allegations. The bribery charges against the five others remain, and the prosecutors have asked the appeals court to dismiss them.</li>
+<li>United States. The indictment unsealed in November 2024 charged Gautam Adani, Sagar Adani and Vneet Jaain with securities and wire fraud conspiracy and securities fraud, and five others connected with Azure Power and a Canadian pension fund with bribery conspiracy. On 10 August 2026, on the prosecutors' motion, the court dismissed the charges against the three Adani defendants with prejudice, stating that this expressed no opinion on the merits. The same day it entered a consent judgment in the SEC's civil case, under which Gautam Adani pays US$ 6 million and Sagar Adani US$ 12 million, without admitting or denying the allegations. The bribery charges against the five others remain, and the prosecutors have asked the appeals court to order their dismissal. That request was argued in written briefs in October and November 2026 and was listed as pending in late December.</li>
 </ul>
 <h3>What remains allegation</h3>
 <p>The Hindenburg report, the OCCRP's reporting and the indictment's account of a bribery scheme are allegations; no court has made a finding on them. The indictment alleges that offers of payment to Indian officials were made through the three Adani defendants; Adani Green has stated that they were not charged under the bribery statute, which is true of the counts. Both statements are reproduced so the reader can see the difference.</p>
 <h3>Bhatia's film</h3>
 <p>On 26 October 2026 the Calcutta High Court, in a defamation suit brought by Adani Enterprises, restrained publication of Sabeer Bhatia's video until 31 January 2027 and ordered platforms to take it down, without having heard Bhatia. The order says it does not restrain constructive criticism or fair reporting on the group or on government policy.</p>
-{events_table(LEG, "The legal record, January 2023 to October 2026", text_key="event", extra="holding_or_outcome")}</section>''')
+{events_table(LEG, "The legal record, January 2023 to December 2026", text_key="event", extra="holding_or_outcome")}</section>''')
     s.append(f'''<section id="p3-reliance" class="paper-sec"><h2>7. Reliance</h2>
 <p>Reliance declared itself net-debt-free on 19 June 2020. The claim compared its net debt of Rs 1,61,035 crore at 31 March 2020 with the capital it raised or agreed to raise afterwards, from selling stakes in Jio Platforms and a rights issue, and it uses a definition of cash that includes some long-term investments. The first year-end on which the balance sheet bore it out was March 2021. Net debt has since returned, to Rs 1,24,717 crore by the company's figure in March 2026, at well under one year's earnings.</p>
-<p>In May 2026 the Supreme Court set aside SEBI's fraud finding and Rs 447 crore disgorgement against Reliance over trading in Reliance Petroleum shares in 2007, while upholding a penalty for a disclosure breach; SEBI's Adani order of September 2026 relies on that judgment. The KG-D6 gas-migration appeals are before the Supreme Court.</p></section>''')
+<p>In May 2026 the Supreme Court set aside SEBI's fraud finding and Rs 447 crore disgorgement against Reliance over trading in Reliance Petroleum shares in 2007, while upholding a penalty for a disclosure breach; SEBI's Adani order of September 2026 relies on that judgment. The KG-D6 gas-migration case ended in December 2026 with a settlement of Rs {inr(kg_settled)} crore, described in Part 2.</p></section>''')
     s.append('''<section id="p3-reading" class="paper-sec"><h2>8. What it adds up to</h2>
 <p>The Adani companies are not one balance sheet. Adani Power and Adani Ports have cut their debt relative to earnings to levels lenders treat as comfortable; Adani Green and Adani Enterprises carry far more, because they are building. The group replaced Indian bank lending with bonds and foreign banks over the past decade, by its own account, and its founders all but stopped borrowing against their shares after January 2023.</p>
 <p>On the legal side, the question at the centre of the Hindenburg report, whether offshore funds were fronts for the founders, has been decided in the group's favour on the evidence SEBI gathered, and SEBI said plainly what that evidence did not cover. The American criminal case against the Adanis is over without a finding either way. Neither outcome is a finding that the allegations were false, and neither is a finding that they were true. Where the law offers settlement without admission, the record will often end there.</p>
