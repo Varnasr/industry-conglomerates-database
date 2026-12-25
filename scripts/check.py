@@ -325,6 +325,30 @@ def _stated_counts_match():
 check("stated project counts match the CSV", _stated_counts_match)
 
 
+def _shared_bar():
+    """The ImpactMojo bar is a copied script and stylesheet. A page that links a
+    missing copy, or whose theme key differs from the one its head script reads,
+    renders without an error."""
+    pages = [p for p in PAGES if (ROOT / "assets") not in p.parents]
+    for page in pages:
+        text = page.read_text(encoding="utf-8")
+        name = page.relative_to(ROOT)
+        slot = re.search(r'<div class="im-bar-slot" data-im-bar data-theme-key="([^"]+)"[^>]*><a href="https://www\.impactmojo\.in/">', text)
+        assert slot, f"{name}: no slot for the bar"
+        assert f"localStorage.getItem('{slot.group(1)}')" in text.split("</head>")[0], (
+            f"{name}: the head script reads another theme key than the bar writes")
+        refs = re.findall(r'(?:src|href)="([^"]*site-chrome/site-chrome\.(?:js|css))"', text)
+        assert len(refs) == 2, f"{name}: loads {len(refs)} of the bar's two files"
+        for ref in refs:
+            base = ROOT if ref.startswith("/") else page.parent
+            assert (base / ref.lstrip("/")).is_file(), f"{name}: {ref} does not exist"
+    css = (ROOT / "assets/site-chrome/site-chrome.css").read_text(encoding="utf-8")
+    for ref in re.findall(r"url\('([^']+)'\)", css):
+        assert (ROOT / "assets/site-chrome" / ref).is_file(), f"site-chrome.css names {ref}, which is not here"
+    return f"{len(pages)} pages"
+check("the shared ImpactMojo bar is wired on every page", _shared_bar)
+
+
 print()
 if failures:
     print(f"FAIL - {len(failures)} check(s) failed")
