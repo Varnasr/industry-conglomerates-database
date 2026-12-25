@@ -71,23 +71,9 @@ p a, li a, td a.src, .note a { color: var(--reliance); text-underline-offset: 2p
 }
 .tool:hover { border-color: var(--ink-3); }
 .tool svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
-.tool .i-moon { display: none; }
-.tool[aria-pressed="true"] .i-sun { display: none; }
-.tool[aria-pressed="true"] .i-moon { display: block; }
 .menu-btn { display: none; }
 
-/* Display menu */
-.display-panel {
-  position: absolute; right: max(20px, env(safe-area-inset-right, 0px)); top: calc(100% + 8px); z-index: 1200;
-  width: min(360px, calc(100vw - 32px)); background: var(--card); color: var(--ink);
-  border: 1px solid var(--line); border-radius: 12px; padding: 16px; display: grid; gap: 16px;
-  box-shadow: 0 12px 32px rgba(0, 0, 0, .18);
-}
-.display-panel[hidden] { display: none; }
-.dp-row { display: grid; gap: 8px; }
-.dp-l { font: 600 13px var(--sans); color: var(--ink-2); }
-.dp-note { margin: 0; font-size: 13px; color: var(--ink-3); }
-.dp-done { justify-self: end; font: 600 14px var(--sans); padding: 10px 16px; border-radius: 8px; border: 0; background: var(--ink); color: var(--paper); cursor: pointer; }
+/* Segmented buttons on the map */
 .seg { display: flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--card); }
 .seg button { flex: 1; border: 0; background: none; color: var(--ink-2); font: 500 13px/1.2 var(--sans); padding: 10px 6px; min-height: 40px; cursor: pointer; }
 .seg button + button { border-left: 1px solid var(--line); }
@@ -243,7 +229,6 @@ a.card:hover { border-color: var(--ink-3); }
   }
   .nav.open { display: flex; }
   .nav a { padding: 14px 12px; font-size: 16px; }
-  .display-panel { right: 16px; }
 }
 @media (max-width: 360px) { .brand-mark { display: none; } }
 

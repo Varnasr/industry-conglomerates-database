@@ -4,7 +4,27 @@ Shared engineering standard: @.claude/engineering-standards.md. It applies to al
 
 Project tracking for the Adani and Reliance groups: a landing page, one map (`tracker.html`), a projects-and-sources table (`projects.html`) and the dataset behind them. Static, deployed on Netlify. Every figure the pages show is written from the CSV by `scripts/build_pages.py`: the map data, the table data, and the counts on `index.html` between `<!--stats:start-->` and `<!--stats:end-->`. Do not type a count into a page; `--check` fails if one drifts.
 
-All three pages share `assets/site.css`, with light and dark tokens; the map switches its Esri base map with the theme. The Adani-only map (`adani_research_map.html`) was folded into the one map in October 2026: `/adani_research_map.html` 301s to `tracker.html?group=Adani&colour=role`, and the map reads `group` and `colour` from the address. `assets/site.js` runs the header on every page: the theme button, the Display menu (colour theme and the OpenDyslexic reading font, fonts in `assets/fonts` under the SIL OFL) and, below 760px, the Menu button that folds the links. Choices are stored as `ind.theme` and `reading-font`, and a short inline script in each `<head>` applies them before first paint. The map listens for the `themechange` event to swap its base map. Government roles are coloured in five families (`ROLE_FAMILY` in `build_pages.py`); the pop-up always gives the exact type.
+All three pages share `assets/site.css`, with light and dark tokens; the map switches its Esri base map with the theme. The Adani-only map (`adani_research_map.html`) was folded into the one map in October 2026: `/adani_research_map.html` 301s to `tracker.html?group=Adani&colour=role`, and the map reads `group` and `colour` from the address. `assets/site.js` runs the site's own header, which has a Menu button below 760px; the theme and the OpenDyslexic reading font are set from the ImpactMojo bar above it (next section). Choices are stored as `ind.theme` and `reading-font`, and a short inline script in each `<head>` applies them before first paint. The map listens for the theme change to swap its base map. Government roles are coloured in five families (`ROLE_FAMILY` in `build_pages.py`); the pop-up always gives the exact type.
+
+## The top bar and the look come from ImpactMojo
+
+Since 25 December 2026 the page opens with the ImpactMojo top bar. It fills
+`<div class="im-bar-slot" data-im-bar data-theme-key="ind.theme">`; without
+JavaScript the slot shows one link to impactmojo.in. `assets/site-chrome/` is a copy.
+Edit the originals in the ImpactMojo repository, run
+`python3 scripts/sync-guest-chrome.py` there, and commit the result here.
+
+- The bar owns the theme and the reading font. It keeps `light`, `dark` or
+  `system` under `ind.theme`, sets `data-theme` on `<html>` and sends `im:theme`.
+  A script in `<head>` that sets the theme before first paint must treat
+  `system` as no choice.
+- Log in always looks signed out here, because the session belongs to
+  www.impactmojo.in.
+- This site keeps its own design. Its header sticks under the bar.
+- The slot is on every page, and `scripts/build_paper.py` writes it into the
+  paper, findings and data pages.
+- `_shared_bar` in `scripts/check.py` fails if the slot, a file or the theme key
+  goes missing. It was fault-injected.
 
 ## Commands
 
