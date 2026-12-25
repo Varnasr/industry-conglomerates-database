@@ -548,7 +548,7 @@ def header(up, current):
 
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="{up}index.html"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Adani and Ambani</a>
+    <a class="brand" href="{up}index.html"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="brand-name">Adani and Ambani<small>An ImpactMojo database</small></span></a>
     <nav class="nav" id="siteNav" aria-label="Site">
 {links}    </nav>
     <div class="tools">
@@ -559,9 +559,6 @@ def header(up, current):
 
 
 def page(up, current, title, description, body):
-    icon = ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='13' height='13' rx='2' fill='%23b42318'/%3E"
-            "%3Crect x='17' y='2' width='13' height='13' rx='2' fill='%231d4ed8'/%3E%3Crect x='2' y='17' width='13' height='13' rx='2' fill='%231d4ed8'/%3E"
-            "%3Crect x='17' y='17' width='13' height='13' rx='2' fill='%23b42318'/%3E%3C/svg%3E")
     return f'''<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -569,10 +566,8 @@ def page(up, current, title, description, body):
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>{E(title)}</title>
 <meta name="description" content="{E(description)}">
-<link rel="icon" type="image/svg+xml" href="{icon}">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" sizes="32x32" href="{up}assets/site-chrome/favicon.png">
+<link rel="apple-touch-icon" href="{up}assets/site-chrome/logo.png">
 <link rel="stylesheet" href="{up}assets/site.css">
 <link rel="stylesheet" href="{up}assets/site-chrome/site-chrome.css">
 <script src="{up}assets/site-chrome/site-chrome.js" defer></script>

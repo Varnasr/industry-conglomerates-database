@@ -12,6 +12,7 @@ landing page said 444 projects for months after the record was cut to 386.
 """
 import collections
 import csv
+import datetime
 import html
 import json
 import re
@@ -95,6 +96,11 @@ def urls(r):
     return [u.strip() for u in r["Source_URLs"].split(" | ") if u.strip()]
 
 
+def long_date(iso):
+    d = datetime.date.fromisoformat(iso)
+    return f"{d.day} {d:%B %Y}"
+
+
 def stats_block(data):
     """The counts on the landing page, written rather than typed."""
     e = html.escape
@@ -109,7 +115,10 @@ def stats_block(data):
                 f'      <p>projects across {len({r["Sector"] for r in g})} sectors, {min(years)} to {max(years)}</p>',
                 '      <div class="meta">Largest: ' + " · ".join(f"{e(s)} {n}" for s, n in top) + '</div>',
                 '    </div>']
-    out += ['  </div>', '</section>', '']
+    counts = collections.Counter(r["Last_Updated"] for r in data)
+    latest = max(counts)
+    out += ['  </div>', f'  <p class="checked-to">Rows were last checked against their sources on {long_date(latest)}: {counts[latest]} of the {len(data)} that day, '
+            f'the rest on or after {long_date(min(counts))}. <a href="projects.html?sort=checked">See the latest checks</a>.</p>', '</section>', '']
     return "\n".join(out) + "\n"
 
 
