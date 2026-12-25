@@ -1,8 +1,8 @@
-# Adani and Ambani, India's largest business houses
+# Indian Industrial Conglomerates
 
 Live at **https://industrygroups.impactmojo.in/**
 
-Open-source geographic database of 387 major Adani and Ambani infrastructure
+Open-source geographic database of 387 major Adani and Reliance infrastructure
 projects (1998 to 2026): searchable, filterable, with government-support
 classification. Companion pages:
 
