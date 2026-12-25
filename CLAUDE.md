@@ -1,4 +1,4 @@
-# Adani and Ambani, India's largest business houses
+# Indian Industrial Conglomerates
 
 Shared engineering standard: @.claude/engineering-standards.md. It applies to all work in this repository. This file adds what is specific to the project, and wins where the two disagree.
 
@@ -35,6 +35,8 @@ Edit the originals in the ImpactMojo repository, run
   paper, findings and data pages.
 - `_shared_bar` in `scripts/check.py` fails if the slot, a file or the theme key
   goes missing. It was fault-injected.
+
+The owner named the site Indian Industrial Conglomerates on 25 December 2026. It covers the Adani and Reliance groups only, so the opening text of the home page must keep saying so.
 
 ## Commands
 

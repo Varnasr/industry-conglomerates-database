@@ -548,7 +548,7 @@ def header(up, current):
 
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="{up}index.html"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="brand-name">Adani and Ambani<small>An ImpactMojo database</small></span></a>
+    <a class="brand" href="{up}index.html"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="brand-name">Indian Industrial Conglomerates<small>An ImpactMojo database</small></span></a>
     <nav class="nav" id="siteNav" aria-label="Site">
 {links}    </nav>
     <div class="tools">
@@ -620,7 +620,7 @@ def finding_page(f, i):
 <p>Every figure above is in <a href="../../data/paper/">the data tables</a> with its source and page. Read the argument in full in <a href="{part_href}">{part_name.split(",")[0]} of the paper</a>.</p></section>
 {pager}
 </article>'''
-    return page("../../", "findings/", f'{f["title"]} | {f["eyebrow"]} | Adani and Ambani', f["title"], body)
+    return page("../../", "findings/", f'{f["title"]} | {f["eyebrow"]} | Indian Industrial Conglomerates', f["title"], body)
 
 
 def findings_index():
@@ -638,7 +638,7 @@ def findings_index():
 <p class="lede">Each page takes one finding from the paper and shows the chart or the documents behind it. Every number and every event comes from a government, regulator, court or company document, listed with the page it came from.</p>
 </section>
 {"".join(groups)}'''
-    return page("../", "findings/", "Findings | Adani and Ambani",
+    return page("../", "findings/", "Findings | Indian Industrial Conglomerates",
                 "Findings from the paper on India's largest business houses, each with its chart or documents and sources.", body)
 
 
@@ -752,7 +752,7 @@ def paper_page():
 <p>Continue to <a href="part-2/">Part 2, on how the assets were obtained</a>, and <a href="part-3/">Part 3, on finance and the legal record</a>. Corrections are welcome on <a href="https://github.com/Varnasr/industry-conglomerates-database/issues">GitHub</a>.</p></section>''')
     refs = "".join(f'<li id="ref-{k}">{t} <a href="{E(u)}" rel="noopener">{E(u)}</a></li>' for k, t, u in REFERENCES)
     sec.append(f'<section id="refs" class="paper-sec"><h2>References</h2><ol class="refs">{refs}</ol><p class="note">Data sources for each figure are listed under its chart and, row by row, in the <a href="../data/paper/">data tables</a>.</p></section>')
-    return page("../", "paper/", "How much of the economy do Adani and Ambani hold? Part 1 | Adani and Ambani",
+    return page("../", "paper/", "How much of the economy do Adani and Ambani hold? Part 1 | Indian Industrial Conglomerates",
                 "Part 1 of a working paper measuring the Adani and Reliance groups' shares of India's ports, airports, power, telecom, refining, cement and city gas on official totals.",
                 "\n".join(sec))
 
@@ -798,7 +798,7 @@ def data_page():
 </dl>
 <p>The figures each chart draws are also in <a href="series.csv" download>series.csv</a>. The paper and its pages are written from these tables by <code>scripts/build_paper.py</code> in the <a href="https://github.com/Varnasr/industry-conglomerates-database">repository</a>, so a corrected row changes every page that uses it.</p>
 </section>'''
-    return page("../../", "", "Data | Adani and Ambani",
+    return page("../../", "", "Data | Indian Industrial Conglomerates",
                 "The sourced tables behind the paper on India's largest business houses.", body)
 
 
@@ -835,10 +835,10 @@ def front_findings(path):
 def outputs():
     out = {ROOT / "paper" / "index.html": paper_page(),
            ROOT / "findings" / "index.html": findings_index(),
-           ROOT / "paper" / "part-2" / "index.html": page("../../", "paper/", "How the assets were obtained, Part 2 | Adani and Ambani",
+           ROOT / "paper" / "part-2" / "index.html": page("../../", "paper/", "How the assets were obtained, Part 2 | Indian Industrial Conglomerates",
                 "Part 2 of a working paper: how the Adani and Reliance groups obtained their assets, and what auditors, regulators and courts recorded.",
                 PP.part2_body(CH, Chart)),
-           ROOT / "paper" / "part-3" / "index.html": page("../../", "paper/", "Finance and risk, Part 3 | Adani and Ambani",
+           ROOT / "paper" / "part-3" / "index.html": page("../../", "paper/", "Finance and risk, Part 3 | Indian Industrial Conglomerates",
                 "Part 3 of a working paper: debt, lenders, pledged shares, and the regulatory and court record on the Adani and Reliance groups.",
                 PP.part3_body(CH, Chart)),
            ROOT / "data" / "paper" / "index.html": data_page(),
