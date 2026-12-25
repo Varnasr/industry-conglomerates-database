@@ -17,10 +17,9 @@ try { var t = localStorage.getItem('ind.theme'); if (t === 'dark' || t === 'ligh
       if (localStorage.getItem('reading-font') === 'opendyslexic') document.documentElement.classList.add('dyslexic-font'); } catch (_) {}
 </script>
 <style>
-html, body { height: 100%; }
-body { display: flex; flex-direction: column; }
+
 .top { position: relative; }
-.app { flex: 1; display: grid; grid-template-columns: 360px 1fr; min-height: 0; }
+.app { display: grid; grid-template-columns: 360px 1fr; height: max(560px, calc(100vh - 107px)); }
 .panel { border-right: 1px solid var(--line); overflow-y: auto; padding: 20px; display: grid; gap: 20px; align-content: start; background: var(--paper); }
 .panel h1 { font-size: 26px; }
 .panel .lede { font-size: 15px; margin: 0; }
@@ -65,12 +64,8 @@ body { display: flex; flex-direction: column; }
 .pop .srcs { font-size: 13px; padding-left: 18px; margin: 4px 0 8px; }
 .pop .srcs a, .pop .more { color: var(--link); }
 .pop .more { font-weight: 600; font-size: 13px; }
-.foot { flex: none; padding-block: 10px; font-size: 13px; }
-.foot .wrap { gap: 0; }
-.foot .foot-contact { max-width: none; line-height: 1.5; }
 @media (max-width: 860px) {
-  html, body { height: auto; }
-  .app { grid-template-columns: 1fr; }
+  .app { grid-template-columns: 1fr; height: auto; }
   .mapwrap { order: -1; height: 58vh; }
   .panel { border-right: 0; border-top: 1px solid var(--line); overflow: visible; }
 }
@@ -153,9 +148,30 @@ body { display: flex; flex-direction: column; }
   </div>
 </div>
 
-<footer class="foot">
-  <div class="wrap">
-    <p class="foot-contact">Need help setting out your story, what sets your work apart, the context, the return on investment and the projections? Pinpoint Ventures can help. Write to <a href="mailto:hello@pinpointventures.in?subject=Enquiry%20from%20industrygroups.impactmojo.in">hello@pinpointventures.in</a> or message on <a href="https://wa.me/919871777110?text=Hi%20Pinpoint%20Ventures%2C%20I%20found%20you%20through%20industrygroups.impactmojo.in.%20I%27d%20like%20to%20discuss%20a%20research%20or%20advisory%20engagement." target="_blank" rel="noopener">WhatsApp</a>.</p>
+<footer class="sr-foot">
+  <div class="sr-cols">
+    <div><span class="sr-name">Indian Industrial Conglomerates</span><p>What the Adani and Reliance groups have built, bought or been awarded, project by project, with the source for each.</p></div>
+    <nav aria-label="This site"><h2>This site</h2><div class="sr-links">
+      <a href="tracker.html">Map</a>
+      <a href="projects.html">Projects and sources</a>
+      <a href="paper/">Paper</a>
+      <a href="findings/">Findings</a>
+      <a href="index.html#data">Download</a>
+      <a href="https://github.com/Varnasr/industry-conglomerates-database">Source and data on GitHub</a>
+    </div></nav>
+    <nav aria-label="Other ImpactMojo sites"><h2>Other ImpactMojo sites</h2><div class="sr-links is-wide" data-im-family><a href="https://www.impactmojo.in/live-projects.html">All sites</a></div></nav>
+    <nav aria-label="ImpactMojo"><h2>ImpactMojo</h2><div class="sr-links">
+      <a href="https://www.impactmojo.in/">Home</a>
+      <a href="https://www.impactmojo.in/dataverse.html">Dataverse</a>
+      <a href="https://www.impactmojo.in/live-projects.html">All sites</a>
+      <a href="https://www.impactmojo.in/privacy-policy.html">Privacy policy</a>
+      <a href="https://www.impactmojo.in/terms-of-service.html">Terms of service</a>
+    </div></nav>
+  </div>
+  <p class="sr-note">Need help setting out your story, what sets your work apart, the context, the return on investment and the projections? Pinpoint Ventures can help. Write to <a href="mailto:hello@pinpointventures.in?subject=Enquiry%20from%20industrygroups.impactmojo.in">hello@pinpointventures.in</a> or message on <a href="https://wa.me/919871777110?text=Hi%20Pinpoint%20Ventures%2C%20I%20found%20you%20through%20industrygroups.impactmojo.in.%20I%27d%20like%20to%20discuss%20a%20research%20or%20advisory%20engagement." target="_blank" rel="noopener">WhatsApp</a>.</p>
+  <div class="sr-base">
+    <span>&copy; <span id="copyrightYear"></span> <a href="https://www.impactmojo.in">ImpactMojo</a></span>
+    <span>Text and data CC BY 4.0</span>
   </div>
 </footer>
 
