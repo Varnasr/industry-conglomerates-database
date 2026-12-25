@@ -349,6 +349,45 @@ def _shared_bar():
 check("the shared ImpactMojo bar is wired on every page", _shared_bar)
 
 
+def _site_icon():
+    """Every subdomain site shows the ImpactMojo mark, served from this site."""
+    pages = [p for p in PAGES if (ROOT / "assets") not in p.parents]
+    for page in pages:
+        icons = re.findall(r'<link rel="(icon|apple-touch-icon)"[^>]*href="([^"]+)"', page.read_text(encoding="utf-8"))
+        name = page.relative_to(ROOT)
+        assert [i[0] for i in icons] == ["icon", "apple-touch-icon"], f"{name}: icons are {icons}"
+        for (_, ref), want in zip(icons, ("favicon.png", "logo.png")):
+            base = ROOT if ref.startswith("/") else page.parent
+            assert (base / ref.lstrip("/")).resolve() == ROOT / "assets/site-chrome" / want and (ROOT / "assets/site-chrome" / want).is_file(), (
+                f"{name}: {ref} is not the shared icon")
+    return f"{len(pages)} pages"
+check("the site icon is the shared one", _site_icon)
+
+
+def _analytics_consent():
+    """Google Analytics loads only after the reader accepts. A tag put back in a
+    page would load it for everybody, and nothing on the page would show it."""
+    asked = 0
+    for page in PAGES:
+        text = page.read_text(encoding="utf-8")
+        name = page.relative_to(ROOT)
+        assert not re.search(r'<script[^>]+src="https://www\.googletagmanager\.com', text), (
+            f"{name}: loads Google Analytics before the reader is asked")
+        if "gtag('config'" not in text:
+            continue
+        asked += 1
+        assert re.search(r'<script src="[^"]*site-chrome/ga-load\.js" defer>', text), f"{name}: does not load ga-load.js"
+        head = text.split("gtag('config'")[0]
+        assert "gtag('consent','default'" in head, f"{name}: no consent default before gtag('config')"
+    loader = (ROOT / "assets/site-chrome/ga-load.js").read_text(encoding="utf-8")
+    assert "if (granted()) window.imLoadGA();" in loader, "ga-load.js no longer waits for the reader"
+    bar = (ROOT / "assets/site-chrome/site-chrome.js").read_text(encoding="utf-8")
+    assert "if (GUEST) { if (HAS_GA) injectConsent(); return; }" in bar, "the bar no longer asks the reader"
+    assert asked, "no page has analytics, so this check looks at nothing"
+    return f"{asked} page(s) ask first"
+check("analytics waits for consent", _analytics_consent)
+
+
 print()
 if failures:
     print(f"FAIL - {len(failures)} check(s) failed")

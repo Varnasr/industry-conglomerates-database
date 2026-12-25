@@ -3,13 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://www.google-analytics.com https://server.arcgisonline.com; connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; frame-ancestors 'none'; base-uri 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src 'self'; img-src 'self' data: https://www.google-analytics.com https://server.arcgisonline.com; connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; frame-ancestors 'none'; base-uri 'self'">
 
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-JRCMEB9TBW"></script>
+<script src="assets/site-chrome/ga-load.js" defer></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
+  gtag('consent','default',{analytics_storage:(function(){try{return localStorage.getItem('im-analytics-consent')==='granted'?'granted':'denied'}catch(e){return 'denied'}})(),ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
   gtag('config', 'G-JRCMEB9TBW', { anonymize_ip: true });
 </script>
 
@@ -19,10 +20,8 @@
 <meta property="og:description" content="An open database of Adani and Reliance infrastructure projects in India and abroad, with a map, a searchable table and the sources behind every row.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://industrygroups.impactmojo.in/">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='13' height='13' rx='2' fill='%23b42318'/%3E%3Crect x='17' y='2' width='13' height='13' rx='2' fill='%231d4ed8'/%3E%3Crect x='2' y='17' width='13' height='13' rx='2' fill='%231d4ed8'/%3E%3Crect x='17' y='17' width='13' height='13' rx='2' fill='%23b42318'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/site-chrome/favicon.png">
+<link rel="apple-touch-icon" href="assets/site-chrome/logo.png">
 <link rel="stylesheet" href="assets/site.css">
 <link rel="stylesheet" href="assets/site-chrome/site-chrome.css">
 <script src="assets/site-chrome/site-chrome.js" defer></script>
@@ -37,7 +36,7 @@ try { var t = localStorage.getItem('ind.theme'); if (t === 'dark' || t === 'ligh
 
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Adani and Ambani</a>
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="brand-name">Adani and Ambani<small>An ImpactMojo database</small></span></a>
     <nav class="nav" id="siteNav" aria-label="Site">
       <a href="tracker.html">Map</a>
       <a href="projects.html">Projects and sources</a>
@@ -97,6 +96,7 @@ try { var t = localStorage.getItem('ind.theme'); if (t === 'dark' || t === 'ligh
       <div class="meta">Largest: Retail 10 · Oil &amp; Gas 8 · Telecom 7</div>
     </div>
   </div>
+  <p class="checked-to">Rows were last checked against their sources on 24 December 2026: 50 of the 387 that day, the rest on or after 28 October 2026. <a href="projects.html?sort=checked">See the latest checks</a>.</p>
 </section>
 
 <!--stats:end-->
@@ -128,13 +128,8 @@ try { var t = localStorage.getItem('ind.theme'); if (t === 'dark' || t === 'ligh
       <p>Every project in one searchable list, with its status, the government role recorded and links to each source.</p>
       <span class="go">Read the list</span>
     </a>
-    <a class="card" href="tracker.html?group=Adani&amp;colour=role">
-      <div class="eyebrow">Map</div>
-      <h3>Adani Group, by government role</h3>
-      <p>The same map showing the Adani projects alone, coloured by the kind of government role recorded for each.</p>
-      <span class="go">Open the Adani map</span>
-    </a>
   </div>
+  <p class="after-cards">The map also opens on <a href="tracker.html?group=Adani&amp;colour=role">the Adani projects alone, coloured by government role</a>.</p>
 </section>
 
 <section class="stack" id="data" aria-labelledby="h-data">

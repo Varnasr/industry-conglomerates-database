@@ -18,9 +18,19 @@ Edit the originals in the ImpactMojo repository, run
   `system` under `ind.theme`, sets `data-theme` on `<html>` and sends `im:theme`.
   A script in `<head>` that sets the theme before first paint must treat
   `system` as no choice.
+- Google Analytics loads only after the reader presses Accept on the notice the
+  bar shows (`assets/site-chrome/ga-load.js`). The choice is kept in `im-analytics-consent`, and
+  "Cookie settings" in the bar's Aa panel asks again. A page with analytics needs
+  `ga-load.js` and the consent default before `gtag('config')`. Never put a
+  googletagmanager tag in a page. `scripts/check.py` checks this.
 - Log in always looks signed out here, because the session belongs to
   www.impactmojo.in.
-- This site keeps its own design. Its header sticks under the bar.
+- The look is the one the other ImpactMojo data sites share (paper, Source Serif 4
+  headings, Inter for controls, a 2px rule over each section, no shadows). The
+  values repeat `css/data-site.css` in the ImpactMojo repository. The site's
+  header sticks under the bar. Red is Adani and blue is Reliance, and neither is
+  used for anything else.
+- The site icon is ImpactMojo's and comes from the same script.
 - The slot is on every page, and `scripts/build_paper.py` writes it into the
   paper, findings and data pages.
 - `_shared_bar` in `scripts/check.py` fails if the slot, a file or the theme key
@@ -100,10 +110,8 @@ if the two drift apart again.
 - **Inline event handlers work here only because `script-src` carries
   `'unsafe-inline'`.** Tighten that to a nonce or a hash and every one of them
   stops firing with nothing on the page to show it. A check pairs the two.
-- **Google Fonts spans two directives.** The stylesheet comes from
-  `fonts.googleapis.com` under `style-src`, the font files from
-  `fonts.gstatic.com` under `font-src`. Putting both in one is a common way to
-  end up with a page in a fallback typeface.
+- **Fonts are served from this site** since 25 December 2026, so `font-src` is
+  `'self'` and Google Fonts is out of both policies.
 
 ## Data
 
