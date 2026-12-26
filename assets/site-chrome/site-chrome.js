@@ -109,6 +109,7 @@
       ['/Games/', 'Simulations', 'Play out a policy or a programme'],
       ['/game-library.html', 'Game Library', 'Classroom games and activities'],
       ['/challenges.html', 'Case Challenges', 'Practice cases with a scoring guide'],
+      ['/dojos.html', 'Dojos', 'Pick the skills you want to practise and build a list'],
       ['/skills-profiler.html', 'Skills Profiler', 'A free check of what you know, in 40 questions']]],
     ['Tools', [
       ['/Labs/', 'Free Studio', 'Browser tools for the work itself', 'For researchers'],
@@ -132,7 +133,7 @@
       ['/BookSummaries/', 'Reading Companions', 'Companions to key books'],
       ['/handouts.html', 'Handouts', 'Printable notes by track'],
       ['/blog.html', 'Blog', 'Essays and updates']]],
-    ['Work with Us', [
+    ['Services', [
       ['/premium.html', 'Plans', 'What is free, and what each plan adds'],
       ['/workshops.html', 'Team Workshops', 'Three-day workshops for organisations'],
       ['/events.html', 'Webinars', 'Small live sessions and clinics'],
@@ -150,7 +151,7 @@
     ['Learn', [
       ['/courses/', 'Flagship Courses'], ['/101-courses/', '101 Series'], ['/code/', 'Code School'],
       ['/practice-packs/', 'Practice Packs'], ['/Games/', 'Simulations'], ['/game-library.html', 'Game Library'],
-      ['/fundamentals/', 'Concept Explorers'], ['/theories/', 'Theories of Development'], ['/challenges.html', 'Case Challenges'], ['/skills-profiler.html', 'Skills Profiler']]],
+      ['/fundamentals/', 'Concept Explorers'], ['/theories/', 'Theories of Development'], ['/challenges.html', 'Case Challenges'], ['/dojos.html', 'Dojos'], ['/skills-profiler.html', 'Skills Profiler']]],
     ['Tools', [
       ['/Labs/', 'Free Studio'], ['/premium-tools/', 'Pro Studio'], ['/law-guides/', 'Law Guides'],
       ['/law-guides/development-law-docket.html', 'Law Docket'], ['/survey-instruments.html', 'Survey Instruments'], ['/bct-repository.html', 'NudgeKit'],
@@ -163,16 +164,15 @@
     ['Read', [
       ['/BookSummaries/', 'Reading Companions'], ['/DeepDives/', 'Deep Dives'], ['/handouts.html', 'Handouts'],
       ['/impactlex/', 'ImpactLex'], ['/timelines/', 'Timelines'], ['/specials/marginalia/', 'Marginalia'], ['/research-to-action/', 'Research to Action'],
-      ['/field-notes/', 'Field Notes'], ['/blog.html', 'Blog'], ['/dojos.html', 'Dojos &amp; Practice']]],
+      ['/field-notes/', 'Field Notes'], ['/blog.html', 'Blog']]],
     ['ImpactMojo', [
-      ['/about.html', 'About'], ['/about.html#transparency', 'Transparency'], ['/about.html#known-issues', 'Known Issues'],
+      ['/about.html', 'About'], ['/about.html#transparency', 'Transparency'], ['/about.html#impact', 'Impact'], ['/about.html#known-issues', 'Known Issues'],
       ['/about.html#community', 'Community'], ['/about.html#partnerships', 'Partnerships'],
       ['/about.html#contribute', 'Contribute'], ['/about.html#support', 'Support Us'],
-      ['/impact-dashboard.html', 'Impact'], ['/testimonials.html', 'Testimonials'],
+      ['https://github.com/ImpactMojo/ImpactMojo', 'GitHub'], ['/testimonials.html', 'Testimonials'],
       ['/updates#whats-new', 'What&rsquo;s New'], ['/roadmap.html', 'Roadmap'], ['/walkthrough.html', 'Walkthrough']]],
-    ['Work with Us', [
-      ['/premium.html', 'Plans'], ['/workshops.html', 'Team Workshops'], ['/events.html', 'Webinars'], ['/coaching.html', 'Coaching'],
-      ['https://github.com/ImpactMojo/ImpactMojo', 'GitHub']]],
+    ['Services', [
+      ['/premium.html', 'Plans'], ['/workshops.html', 'Team Workshops'], ['/events.html', 'Webinars'], ['/coaching.html', 'Coaching']]],
     ['Help', [
       ['/about.html#contact', 'Contact'], ['/faq.html', 'FAQ'], ['/sitemap.html', 'Sitemap'],
       ['/verify-certificate.html', 'Verify a Certificate'], ['/accessibility.html', 'Accessibility']]],
@@ -199,7 +199,7 @@
     ['Learn', [
       ['Courses', [['/courses/', 'Flagship Courses'], ['/101-courses/', '101 Series'], ['/code/', 'Code School'], ['/practice-packs/', 'Practice Packs']]],
       ['Concepts', [['/fundamentals/', 'Concept Explorers'], ['/theories/', 'Theories of Development']]],
-      ['Games and practice', [['/Games/', 'Simulations'], ['/game-library.html', 'Game Library'], ['/challenges.html', 'Case Challenges'], ['/skills-profiler.html', 'Skills Profiler']]]]],
+      ['Games and practice', [['/Games/', 'Simulations'], ['/game-library.html', 'Game Library'], ['/challenges.html', 'Case Challenges'], ['/dojos.html', 'Dojos'], ['/skills-profiler.html', 'Skills Profiler']]]]],
     ['Tools', [
       ['For researchers', [['/Labs/', 'Free Studio'], ['/premium-tools/', 'Pro Studio'], ['/survey-instruments.html', 'Survey Instruments']]],
       ['For programme teams', [['/bct-repository.html', 'NudgeKit'], ['/law-guides/', 'Law Guides'], ['/law-guides/development-law-docket.html', 'Law Docket']]],
@@ -210,12 +210,11 @@
       ['Listen and watch', [['/field-radio.html', 'Field Radio'], ['/field-talkies.html', 'Field Talkies']]],
       ['/live-projects.html', 'Related Projects']]],
     ['Read', [
-      ['/BookSummaries/', 'Reading Companions'], ['/handouts.html', 'Handouts'], ['/blog.html', 'Blog'],
-      ['/dojos.html', 'Dojos &amp; Practice', '90-minute skill sessions, in person and online']]],
-    ['Work with Us', [['/premium.html', 'Plans'], ['/workshops.html', 'Team Workshops'], ['/events.html', 'Webinars'], ['/coaching.html', 'Coaching']]],
+      ['/BookSummaries/', 'Reading Companions'], ['/handouts.html', 'Handouts'], ['/blog.html', 'Blog']]],
+    ['Services', [['/premium.html', 'Plans'], ['/workshops.html', 'Team Workshops'], ['/events.html', 'Webinars'], ['/coaching.html', 'Coaching']]],
     ['About', [
       ['ImpactMojo', [['/about.html', 'About ImpactMojo'], ['/walkthrough.html', 'Walkthrough'], ['/updates#whats-new', 'What&rsquo;s New'], ['/roadmap.html', 'Roadmap']]],
-      ['Results and record', [['/impact-dashboard.html', 'Impact', 'What learners have done with what they learned'], ['/testimonials.html', 'Testimonials', 'What learners say about ImpactMojo'], ['/about.html#transparency', 'Transparency', 'How many people we reach, and where the money comes from'], ['/about.html#known-issues', 'Known Issues', 'What we are fixing, and what we have fixed']]],
+      ['Results and record', [['/about.html#impact', 'Impact', 'What learners have done with what they learned'], ['/testimonials.html', 'Testimonials', 'What learners say about ImpactMojo'], ['/about.html#transparency', 'Transparency', 'How many people we reach, and where the money comes from'], ['/about.html#known-issues', 'Known Issues', 'What we are fixing, and what we have fixed']]],
       ['Get Involved', [['/about.html#community', 'Community', 'Practitioners on WhatsApp and Discord'], ['/about.html#partnerships', 'Partnerships'], ['/about.html#contribute', 'Contribute', 'Propose a free course of your own'], ['/about.html#support', 'Support Us', 'Pay what you think is fair'], ['https://github.com/ImpactMojo/ImpactMojo', 'GitHub', 'The open-source code behind the site']]]]],
     ['Help &amp; legal', [
       ['Help', [['/about.html#contact', 'Contact', 'Questions about courses, workshops or partnerships'], ['/faq.html', 'FAQ', 'Answers on courses, certificates and accounts'], ['/verify-certificate.html', 'Verify a Certificate', 'Check that a certificate number is real'], ['/accessibility.html', 'Accessibility', 'Our standard, and how to report a barrier'], ['/sitemap.html', 'Sitemap', 'Every page, in one filterable map']]],
@@ -833,7 +832,7 @@ GUEST ? '@media(max-width:600px){.im-sc-cycle{display:none}}@media(max-width:700
         navCols('im-sc-foot-col') +
       '</div>' +
       (showContact ? '<p class="im-sc-foot-contact">Need help setting out your story, what sets your work apart, the context, the return on investment and the projections? Pinpoint Ventures can help. Write to ' +
-        '<a href="mailto:hello@pinpointventures.in?subject=Enquiry%20from%20impactmojo.in">hello@pinpointventures.in</a> or message on ' +
+        '<a href="mailto:hello@impactmojo.in?subject=Enquiry%20from%20impactmojo.in">hello@impactmojo.in</a> or message on ' +
         '<a href="https://wa.me/919871777110?text=Hi%20Pinpoint%20Ventures%2C%20I%20found%20you%20through%20impactmojo.in.%20I%27d%20like%20to%20discuss%20a%20research%20or%20advisory%20engagement." target="_blank" rel="noopener">WhatsApp</a>.</p>' : '') +
       '<div class="im-sc-foot-meta"><span>CC BY-NC-ND 4.0 &middot; Free forever &middot; &copy; ImpactMojo</span>' +
         '<button type="button" class="im-sc-cookie-set" data-im-cookies>Cookie settings</button>' +
